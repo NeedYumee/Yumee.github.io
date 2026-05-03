@@ -1,0 +1,2052 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aston Martin By Yumee — Power. Beauty. Soul.</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Cinzel:wght@400;600;700;900&family=Jost:wght@200;300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green-deep: #061910;
+    --green-dark: #0d2818;
+    --green-mid: #1a4a2e;
+    --green-light: #2a6b42;
+    --green-accent: #3a8a56;
+    --gold: #c9a84c;
+    --gold-light: #e8c96a;
+    --gold-pale: #f5e6b8;
+    --white: #f5f5f0;
+    --cream: #ede8dc;
+    --gray: #9a9a8a;
+    --font-display: 'Cinzel', serif;
+    --font-serif: 'Playfair Display', serif;
+    --font-body: 'Jost', sans-serif;
+    --font-elegant: 'Cormorant Garamond', serif;
+  }
+
+  html { scroll-behavior: smooth; overflow-x: hidden; }
+
+  body {
+    background: var(--green-deep);
+    color: var(--white);
+    font-family: var(--font-body);
+    cursor: none;
+    overflow-x: hidden;
+  }
+
+  @media (hover: none) {
+    body { cursor: auto; }
+    .cursor, .cursor-ring { display: none !important; }
+    .car-card, .swatch, .nav-cta, .btn-primary, .btn-outline, .car-discover, .footer-social, .testimonial-dot, .carousel-arrow, .modal-close { cursor: auto; }
+  }
+
+  .cursor {
+    position: fixed;
+    width: 12px; height: 12px;
+    background: var(--gold);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 99999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s, width 0.25s, height 0.25s, background 0.25s;
+  }
+  .cursor-ring {
+    position: fixed;
+    width: 36px; height: 36px;
+    border: 1px solid rgba(201,168,76,0.5);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 99998;
+    transform: translate(-50%, -50%);
+    transition: transform 0.35s ease, width 0.25s, height 0.25s, border-color 0.25s;
+  }
+  body.hovering .cursor { width: 20px; height: 20px; background: var(--gold-light); }
+  body.hovering .cursor-ring { width: 56px; height: 56px; border-color: rgba(201,168,76,0.8); }
+
+  .watermark {
+    position: fixed;
+    bottom: 18px; right: 22px;
+    font-family: var(--font-elegant);
+    font-size: 11px;
+    color: rgba(255,255,255,0.18);
+    letter-spacing: 0.1em;
+    pointer-events: none;
+    z-index: 9999;
+    user-select: none;
+  }
+
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    padding: 0 48px;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: background 0.5s, backdrop-filter 0.5s, box-shadow 0.5s;
+  }
+  nav.scrolled {
+    background: rgba(6,25,16,0.95);
+    backdrop-filter: blur(16px);
+    box-shadow: 0 1px 0 rgba(201,168,76,0.2);
+  }
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 0.15em;
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .nav-logo span { font-size: 11px; font-weight: 400; display: block; letter-spacing: 0.3em; color: rgba(201,168,76,0.6); margin-top: -4px; }
+  .nav-links { display: flex; gap: 40px; list-style: none; }
+  .nav-links a {
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(245,245,240,0.8);
+    text-decoration: none;
+    position: relative;
+    transition: color 0.3s;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0;
+    width: 0; height: 1px;
+    background: var(--gold);
+    transition: width 0.35s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-cta {
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--green-deep);
+    background: var(--gold);
+    border: none;
+    padding: 12px 28px;
+    cursor: none;
+    transition: background 0.3s, transform 0.2s;
+    text-decoration: none;
+  }
+  .nav-cta:hover { background: var(--gold-light); transform: scale(1.03); }
+
+  #hero {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, #061910 0%, #0d2818 40%, #061910 100%);
+  }
+  .hero-img {
+    position: absolute; inset: 0;
+    background-image: url('https://pahitlidah.com/wp-content/uploads/2025/12/the-aston-martin-valkyrie-is-the-fastest-road-legal-car-v0-EkHM12g0pygHfyM84_2kdhwkC6aRrsua-hzKIidOzTU.webp');
+    background-size: cover;
+    background-position: center 40%;
+    opacity: 0.25;
+    transform: scale(1.08);
+    animation: heroZoom 20s ease-in-out infinite alternate;
+  }
+  @keyframes heroZoom { to { transform: scale(1.0); } }
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to bottom, rgba(6,25,16,0.3) 0%, rgba(6,25,16,0.6) 60%, rgba(6,25,16,0.95) 100%);
+  }
+  canvas#particles { position: absolute; inset: 0; opacity: 0.5; }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    text-align: center;
+    padding: 0 24px;
+  }
+  .hero-eyebrow {
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeUp 1s 0.3s forwards;
+  }
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(56px, 9vw, 130px);
+    font-weight: 700;
+    line-height: 0.95;
+    letter-spacing: 0.04em;
+    color: var(--white);
+    margin-bottom: 8px;
+    opacity: 0;
+    animation: fadeUp 1s 0.6s forwards;
+  }
+  .hero-title span { color: var(--gold); display: block; }
+  .hero-sub {
+    font-family: var(--font-elegant);
+    font-size: clamp(18px, 2.5vw, 28px);
+    font-weight: 300;
+    font-style: italic;
+    color: rgba(245,245,240,0.75);
+    margin: 24px 0 52px;
+    letter-spacing: 0.05em;
+    opacity: 0;
+    animation: fadeUp 1s 0.9s forwards;
+  }
+  .hero-btns {
+    display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 1s 1.2s forwards;
+  }
+  .btn-primary {
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--green-deep);
+    background: var(--gold);
+    border: 2px solid var(--gold);
+    padding: 16px 40px;
+    text-decoration: none;
+    cursor: none;
+    transition: all 0.35s;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-primary::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: var(--gold-light);
+    transform: translateX(-101%);
+    transition: transform 0.35s;
+  }
+  .btn-primary:hover::before { transform: translateX(0); }
+  .btn-primary span { position: relative; z-index: 1; }
+  .btn-outline {
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    background: transparent;
+    border: 2px solid rgba(201,168,76,0.5);
+    padding: 16px 40px;
+    text-decoration: none;
+    cursor: none;
+    transition: all 0.35s;
+  }
+  .btn-outline:hover { border-color: var(--gold); background: rgba(201,168,76,0.08); }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 36px; left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    opacity: 0;
+    animation: fadeIn 1s 2s forwards;
+  }
+  .hero-scroll span {
+    font-size: 9px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: rgba(245,245,240,0.4);
+    font-family: var(--font-body);
+  }
+  .scroll-line {
+    width: 1px; height: 48px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollPulse 2s infinite;
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(0.6) translateY(12px); }
+  }
+
+  section { position: relative; overflow: hidden; }
+  .section-label {
+    font-family: var(--font-body);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.45em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(32px, 5vw, 64px);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--white);
+    line-height: 1.05;
+  }
+  .gold-line {
+    width: 48px; height: 1px;
+    background: var(--gold);
+    margin: 20px auto;
+  }
+
+  .stats-strip {
+    background: var(--green-dark);
+    border-top: 1px solid rgba(201,168,76,0.15);
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+    padding: 32px 48px;
+    display: flex;
+    justify-content: center;
+    gap: 80px;
+    flex-wrap: wrap;
+  }
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+    display: block;
+  }
+  .stat-label {
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgba(245,245,240,0.5);
+    margin-top: 4px;
+  }
+
+  #models {
+    padding: 120px 0;
+    background: var(--green-dark);
+  }
+  .models-header { text-align: center; margin-bottom: 80px; }
+  .models-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2px;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2px;
+  }
+  .car-card {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 4/3;
+    cursor: none;
+  }
+  .car-card-inner { position: relative; width: 100%; height: 100%; }
+  .car-img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    filter: brightness(0.7) saturate(0.9);
+  }
+  .car-card:hover .car-img { transform: scale(1.08); filter: brightness(0.5) saturate(0.7); }
+  .car-color-overlay {
+    position: absolute; inset: 0;
+    opacity: 0;
+    transition: opacity 0.6s;
+    mix-blend-mode: color;
+    pointer-events: none;
+  }
+  .car-info {
+    position: absolute; inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 40px;
+    background: linear-gradient(to top, rgba(6,25,16,0.95) 0%, rgba(6,25,16,0.3) 50%, transparent 100%);
+    transition: background 0.4s;
+  }
+  .car-card:hover .car-info {
+    background: linear-gradient(to top, rgba(6,25,16,0.98) 0%, rgba(6,25,16,0.7) 60%, rgba(6,25,16,0.2) 100%);
+  }
+  .car-model-name {
+    font-family: var(--font-display);
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+  .car-tagline {
+    font-family: var(--font-elegant);
+    font-size: 15px;
+    font-style: italic;
+    color: rgba(245,245,240,0.7);
+    margin-bottom: 16px;
+  }
+  .car-specs {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+  .spec {
+    text-align: center;
+    border-right: 1px solid rgba(201,168,76,0.25);
+    padding-right: 24px;
+  }
+  .spec:last-child { border-right: none; }
+  .spec-val {
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--gold);
+    display: block;
+    letter-spacing: 0.05em;
+  }
+  .spec-lbl {
+    font-size: 9px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: rgba(245,245,240,0.5);
+    margin-top: 2px;
+  }
+  .car-swatches {
+    display: flex; gap: 10px; margin-bottom: 24px;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.4s 0.1s, transform 0.4s 0.1s;
+  }
+  .car-card:hover .car-swatches { opacity: 1; transform: translateY(0); }
+  @media (hover: none) {
+    .car-swatches { opacity: 1; transform: translateY(0); }
+    .car-discover { opacity: 1; transform: translateY(0); }
+  }
+  .swatch {
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    cursor: none;
+    border: 2px solid transparent;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+  .swatch:hover { transform: scale(1.2); }
+  .swatch.active { border-color: var(--gold); transform: scale(1.15); }
+  .car-discover {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-body);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-decoration: none;
+    cursor: none;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.4s 0.15s, transform 0.4s 0.15s, gap 0.3s;
+  }
+  .car-card:hover .car-discover { opacity: 1; transform: translateY(0); }
+  .car-discover:hover { gap: 18px; }
+  .car-discover-arrow {
+    width: 32px; height: 1px;
+    background: var(--gold);
+    position: relative;
+    transition: width 0.3s;
+  }
+  .car-discover-arrow::after {
+    content: '';
+    position: absolute;
+    right: 0; top: -3px;
+    border: 3px solid transparent;
+    border-left: 6px solid var(--gold);
+  }
+  .car-discover:hover .car-discover-arrow { width: 44px; }
+
+  #heritage {
+    padding: 140px 0;
+    background: var(--green-deep);
+    position: relative;
+  }
+  #heritage::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+  }
+  .heritage-header { text-align: center; margin-bottom: 80px; }
+  .heritage-track {
+    overflow: hidden;
+    padding: 0 80px;
+    position: relative;
+  }
+  .heritage-track::before,
+  .heritage-track::after {
+    content: '';
+    position: absolute;
+    top: 0; bottom: 0;
+    width: 80px;
+    z-index: 2;
+    pointer-events: none;
+  }
+  .heritage-track::before { left: 0; background: linear-gradient(to right, var(--green-deep), transparent); }
+  .heritage-track::after { right: 0; background: linear-gradient(to left, var(--green-deep), transparent); }
+  .heritage-timeline {
+    display: flex;
+    gap: 0;
+    position: relative;
+    padding-bottom: 40px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    cursor: grab;
+    -webkit-overflow-scrolling: touch;
+  }
+  .heritage-timeline::-webkit-scrollbar { display: none; }
+  .heritage-timeline.grabbing { cursor: grabbing; }
+  .heritage-line {
+    position: absolute;
+    bottom: 40px; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(201,168,76,0.3) 10%, rgba(201,168,76,0.3) 90%, transparent);
+  }
+  .heritage-item {
+    flex: 0 0 300px;
+    padding: 0 30px;
+    position: relative;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s, transform 0.6s;
+  }
+  .heritage-item.visible { opacity: 1; transform: translateY(0); }
+  .heritage-item::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: 50%;
+    transform: translateX(-50%);
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--gold);
+    border: 2px solid var(--green-deep);
+    box-shadow: 0 0 12px rgba(201,168,76,0.5);
+  }
+  .heritage-car-img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    filter: grayscale(30%) brightness(0.8);
+    margin-bottom: 20px;
+    border: 1px solid rgba(201,168,76,0.15);
+    transition: filter 0.4s, transform 0.4s;
+  }
+  .heritage-item:hover .heritage-car-img { filter: grayscale(0%) brightness(1); transform: scale(1.02); }
+  .heritage-year {
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 0.08em;
+    display: block;
+    margin-bottom: 8px;
+  }
+  .heritage-event {
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--white);
+    letter-spacing: 0.1em;
+    margin-bottom: 8px;
+  }
+  .heritage-desc {
+    font-family: var(--font-elegant);
+    font-size: 14px;
+    font-style: italic;
+    color: rgba(245,245,240,0.55);
+    line-height: 1.6;
+  }
+
+  #configurator {
+    padding: 160px 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .config-bg {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, var(--green-mid) 0%, var(--green-dark) 50%, var(--green-mid) 100%);
+    background-size: 400% 400%;
+    animation: gradientShift 8s ease infinite;
+  }
+  @keyframes gradientShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+  .config-bg::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0L60 30L30 60L0 30Z' fill='none' stroke='rgba(201,168,76,0.06)' stroke-width='1'/%3E%3C/svg%3E") repeat;
+  }
+  .config-content { position: relative; z-index: 1; }
+  .config-title {
+    font-family: var(--font-display);
+    font-size: clamp(40px, 6vw, 80px);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--white);
+    margin-bottom: 20px;
+  }
+  .config-subtitle {
+    font-family: var(--font-elegant);
+    font-size: 20px;
+    font-style: italic;
+    color: rgba(245,245,240,0.65);
+    max-width: 500px;
+    margin: 0 auto 48px;
+    line-height: 1.7;
+  }
+
+  #press {
+    padding: 120px 48px;
+    background: var(--green-dark);
+    text-align: center;
+  }
+  .testimonial-wrapper {
+    position: relative;
+    max-width: 860px;
+    margin: 60px auto 0;
+  }
+  .testimonial-carousel { position: relative; min-height: 180px; }
+  .testimonial-item {
+    position: absolute; inset: 0;
+    opacity: 0;
+    transition: opacity 0.8s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+  .testimonial-item.active { opacity: 1; position: relative; }
+  .testimonial-quote {
+    font-family: var(--font-elegant);
+    font-size: clamp(20px, 3vw, 28px);
+    font-style: italic;
+    color: var(--white);
+    line-height: 1.55;
+    letter-spacing: 0.02em;
+  }
+  .testimonial-stars { color: var(--gold); letter-spacing: 4px; font-size: 14px; }
+  .testimonial-source {
+    font-family: var(--font-body);
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .carousel-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px; height: 44px;
+    border: 1px solid rgba(201,168,76,0.35);
+    background: rgba(6,25,16,0.6);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: none;
+    transition: border-color 0.3s, background 0.3s, transform 0.3s;
+    z-index: 3;
+  }
+  .carousel-arrow:hover {
+    border-color: var(--gold);
+    background: rgba(201,168,76,0.1);
+  }
+  .carousel-arrow:active {
+    transform: translateY(-50%) scale(0.93);
+  }
+  .carousel-arrow svg {
+    width: 18px; height: 18px;
+    stroke: var(--gold);
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .carousel-arrow.prev { left: -64px; }
+  .carousel-arrow.next { right: -64px; }
+  .testimonial-dots { display: flex; gap: 8px; justify-content: center; margin-top: 40px; }
+  .testimonial-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: rgba(201,168,76,0.3);
+    cursor: none;
+    transition: background 0.3s, transform 0.3s;
+  }
+  .testimonial-dot.active { background: var(--gold); transform: scale(1.4); }
+
+  #gratitude {
+    padding: 160px 48px 180px;
+    background: var(--green-deep);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .gratitude-glow {
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 600px; height: 600px;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle, rgba(201,168,76,0.06) 0%, rgba(201,168,76,0.02) 40%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 1.5s 0.2s;
+  }
+  .gratitude-glow.visible { opacity: 1; }
+  .gratitude-ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 48px;
+  }
+  .gratitude-ornament .orn-line {
+    width: 0;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    transition: width 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .gratitude-ornament.visible .orn-line { width: 80px; }
+  .gratitude-ornament .orn-diamond {
+    width: 8px; height: 8px;
+    border: 1px solid var(--gold);
+    transform: rotate(45deg) scale(0);
+    transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    opacity: 0.7;
+  }
+  .gratitude-ornament.visible .orn-diamond { transform: rotate(45deg) scale(1); }
+  .gratitude-label {
+    font-family: var(--font-body);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0;
+    transform: translateY(12px);
+    filter: blur(4px);
+    transition: opacity 0.8s, transform 0.8s, filter 0.8s;
+  }
+  .gratitude-label.visible { opacity: 0.7; transform: translateY(0); filter: blur(0); }
+  .gratitude-title {
+    font-family: var(--font-display);
+    font-size: clamp(38px, 6vw, 76px);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--white);
+    margin: 20px 0 12px;
+    line-height: 1.05;
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 1.2s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  .gratitude-title.visible { clip-path: inset(0 0% 0 0); }
+  .gratitude-title span { color: var(--gold); }
+  .gratitude-subtitle {
+    font-family: var(--font-elegant);
+    font-size: clamp(16px, 2vw, 22px);
+    font-style: italic;
+    color: rgba(245,245,240,0.5);
+    letter-spacing: 0.08em;
+    margin-bottom: 56px;
+    opacity: 0;
+    transform: translateY(20px);
+    filter: blur(6px);
+    transition: opacity 1s 0.3s, transform 1s 0.3s, filter 1s 0.3s;
+  }
+  .gratitude-subtitle.visible { opacity: 1; transform: translateY(0); filter: blur(0); }
+  .gratitude-message {
+    max-width: 640px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .gratitude-line {
+    font-family: var(--font-elegant);
+    font-size: clamp(17px, 2.2vw, 21px);
+    font-weight: 300;
+    color: rgba(245,245,240,0.72);
+    line-height: 1.9;
+    letter-spacing: 0.02em;
+    opacity: 0;
+    transform: translateY(24px) scale(0.97);
+    filter: blur(5px);
+    transition: opacity 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                transform 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                filter 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .gratitude-line.visible { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+  .gratitude-line em { color: var(--gold-light); font-style: italic; }
+  .gratitude-divider {
+    width: 0;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(201,168,76,0.4), transparent);
+    margin: 56px auto 48px;
+    transition: width 1.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .gratitude-divider.visible { width: 200px; }
+  .gratitude-sig {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.8s, transform 0.8s;
+  }
+  .gratitude-sig.visible { opacity: 1; transform: translateY(0); }
+  .gratitude-sig-name {
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    position: relative;
+    display: inline-block;
+  }
+  .gratitude-sig-name::after {
+    content: '';
+    position: absolute;
+    bottom: -6px; left: 0;
+    width: 100%; height: 1px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.4s;
+  }
+  .gratitude-sig.visible .gratitude-sig-name::after { transform: scaleX(1); }
+  .gratitude-sig-role {
+    font-family: var(--font-body);
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: rgba(201,168,76,0.5);
+  }
+  .gratitude-particle {
+    position: absolute;
+    width: 3px; height: 3px;
+    background: var(--gold);
+    border-radius: 50%;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .gratitude-particle.float {
+    animation: gFloat 6s ease-in-out infinite;
+  }
+  @keyframes gFloat {
+    0% { opacity: 0; transform: translateY(0) scale(0.5); }
+    15% { opacity: 0.6; }
+    85% { opacity: 0.6; }
+    100% { opacity: 0; transform: translateY(-120px) scale(0); }
+  }
+
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background: rgba(4,12,8,0);
+    backdrop-filter: blur(0px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    transition: background 0.5s, backdrop-filter 0.5s;
+    padding: 24px;
+  }
+  .modal-overlay.open {
+    background: rgba(4,12,8,0.85);
+    backdrop-filter: blur(20px);
+    pointer-events: all;
+  }
+
+  .modal-container {
+    position: relative;
+    width: 100%;
+    max-width: 520px;
+    background: linear-gradient(165deg, #0d2818 0%, #081a10 50%, #0a1f14 100%);
+    border: 1px solid rgba(201,168,76,0.2);
+    padding: 0;
+    transform: translateY(60px) scale(0.92);
+    opacity: 0;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.5s;
+    overflow: hidden;
+  }
+  .modal-overlay.open .modal-container {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+
+  .modal-top-bar {
+    height: 2px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    transform: scaleX(0);
+    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.3s;
+  }
+  .modal-overlay.open .modal-top-bar { transform: scaleX(1); }
+
+  .modal-inner {
+    padding: 48px 40px 40px;
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 20px; right: 20px;
+    width: 36px; height: 36px;
+    border: 1px solid rgba(201,168,76,0.2);
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: none;
+    transition: border-color 0.3s, background 0.3s, transform 0.3s;
+    z-index: 2;
+  }
+  .modal-close:hover {
+    border-color: var(--gold);
+    background: rgba(201,168,76,0.08);
+    transform: rotate(90deg);
+  }
+  .modal-close svg {
+    width: 14px; height: 14px;
+    stroke: var(--gold);
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+
+  .modal-header {
+    margin-bottom: 36px;
+    text-align: center;
+  }
+  .modal-label {
+    font-family: var(--font-body);
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.5s 0.35s, transform 0.5s 0.35s;
+  }
+  .modal-overlay.open .modal-label { opacity: 0.8; transform: translateY(0); }
+  .modal-heading {
+    font-family: var(--font-display);
+    font-size: clamp(24px, 4vw, 32px);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--white);
+    margin-bottom: 10px;
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 0.5s 0.45s, transform 0.5s 0.45s;
+  }
+  .modal-overlay.open .modal-heading { opacity: 1; transform: translateY(0); }
+  .modal-desc {
+    font-family: var(--font-elegant);
+    font-size: 15px;
+    font-style: italic;
+    color: rgba(245,245,240,0.5);
+    line-height: 1.6;
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 0.5s 0.55s, transform 0.5s 0.55s;
+  }
+  .modal-overlay.open .modal-desc { opacity: 1; transform: translateY(0); }
+
+  .modal-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .form-group {
+    position: relative;
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.5s, transform 0.5s;
+  }
+  .modal-overlay.open .form-group:nth-child(1) { opacity: 1; transform: translateY(0); transition-delay: 0.55s; }
+  .modal-overlay.open .form-group:nth-child(2) { opacity: 1; transform: translateY(0); transition-delay: 0.65s; }
+  .modal-overlay.open .form-group:nth-child(3) { opacity: 1; transform: translateY(0); transition-delay: 0.75s; }
+  .modal-overlay.open .form-group:nth-child(4) { opacity: 1; transform: translateY(0); transition-delay: 0.85s; }
+
+  .form-group label {
+    display: block;
+    font-family: var(--font-body);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgba(201,168,76,0.7);
+    margin-bottom: 8px;
+    transition: color 0.3s;
+  }
+  .form-group:focus-within label {
+    color: var(--gold);
+  }
+
+  .form-input {
+    width: 100%;
+    padding: 14px 18px;
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 300;
+    letter-spacing: 0.04em;
+    color: var(--white);
+    background: rgba(6,25,16,0.6);
+    border: 1px solid rgba(201,168,76,0.15);
+    outline: none;
+    transition: border-color 0.35s, background 0.35s, box-shadow 0.35s;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .form-input::placeholder {
+    color: rgba(245,245,240,0.2);
+    font-weight: 300;
+  }
+  .form-input:focus {
+    border-color: rgba(201,168,76,0.5);
+    background: rgba(6,25,16,0.8);
+    box-shadow: 0 0 0 3px rgba(201,168,76,0.06), inset 0 0 20px rgba(201,168,76,0.02);
+  }
+
+  .form-select-wrap {
+    position: relative;
+  }
+  .form-select-wrap::after {
+    content: '';
+    position: absolute;
+    right: 16px; top: 50%;
+    transform: translateY(-50%);
+    width: 0; height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 5px solid rgba(201,168,76,0.5);
+    pointer-events: none;
+    transition: border-color 0.3s;
+  }
+  .form-select-wrap:focus-within::after {
+    border-top-color: var(--gold);
+  }
+  .form-select {
+    width: 100%;
+    padding: 14px 40px 14px 18px;
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 300;
+    letter-spacing: 0.04em;
+    color: var(--white);
+    background: rgba(6,25,16,0.6);
+    border: 1px solid rgba(201,168,76,0.15);
+    outline: none;
+    cursor: none;
+    transition: border-color 0.35s, background 0.35s, box-shadow 0.35s;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .form-select:focus {
+    border-color: rgba(201,168,76,0.5);
+    background: rgba(6,25,16,0.8);
+    box-shadow: 0 0 0 3px rgba(201,168,76,0.06), inset 0 0 20px rgba(201,168,76,0.02);
+  }
+  .form-select option {
+    background: #0d2818;
+    color: var(--white);
+    padding: 8px;
+  }
+
+  .form-group::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 0; height: 1px;
+    background: var(--gold);
+    transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .form-group:focus-within::after {
+    width: 100%;
+  }
+
+  .modal-submit-wrap {
+    margin-top: 8px;
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.5s, transform 0.5s;
+  }
+  .modal-overlay.open .modal-submit-wrap {
+    opacity: 1; transform: translateY(0); transition-delay: 0.95s;
+  }
+  .modal-submit {
+    width: 100%;
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--green-deep);
+    background: var(--gold);
+    border: 2px solid var(--gold);
+    padding: 18px 40px;
+    cursor: none;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.35s, transform 0.2s;
+  }
+  .modal-submit::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: var(--gold-light);
+    transform: translateX(-101%);
+    transition: transform 0.4s;
+  }
+  .modal-submit:hover::before { transform: translateX(0); }
+  .modal-submit:hover { border-color: var(--gold-light); }
+  .modal-submit:active { transform: scale(0.98); }
+  .modal-submit span { position: relative; z-index: 1; }
+
+  .modal-footer-text {
+    text-align: center;
+    margin-top: 16px;
+    font-family: var(--font-elegant);
+    font-size: 12px;
+    font-style: italic;
+    color: rgba(245,245,240,0.3);
+    opacity: 0;
+    transition: opacity 0.5s;
+  }
+  .modal-overlay.open .modal-footer-text {
+    opacity: 1; transition-delay: 1.1s;
+  }
+
+  .modal-success {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 40px;
+    background: linear-gradient(165deg, #0d2818 0%, #081a10 50%, #0a1f14 100%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s;
+    text-align: center;
+  }
+  .modal-success.show {
+    opacity: 1;
+    pointer-events: all;
+  }
+  .success-check {
+    width: 56px; height: 56px;
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24px;
+    transform: scale(0);
+    transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s;
+  }
+  .modal-success.show .success-check { transform: scale(1); }
+  .success-check svg {
+    width: 24px; height: 24px;
+    stroke: var(--gold);
+    fill: none;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 30;
+    stroke-dashoffset: 30;
+    transition: stroke-dashoffset 0.6s ease 0.5s;
+  }
+  .modal-success.show .success-check svg { stroke-dashoffset: 0; }
+  .success-title {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--white);
+    margin-bottom: 10px;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.5s 0.6s, transform 0.5s 0.6s;
+  }
+  .modal-success.show .success-title { opacity: 1; transform: translateY(0); }
+  .success-desc {
+    font-family: var(--font-elegant);
+    font-size: 15px;
+    font-style: italic;
+    color: rgba(245,245,240,0.55);
+    line-height: 1.6;
+    max-width: 340px;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.5s 0.75s, transform 0.5s 0.75s;
+  }
+  .modal-success.show .success-desc { opacity: 1; transform: translateY(0); }
+  .success-close {
+    margin-top: 28px;
+    font-family: var(--font-body);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    background: transparent;
+    border: 1px solid rgba(201,168,76,0.4);
+    padding: 14px 36px;
+    cursor: none;
+    transition: border-color 0.3s, background 0.3s;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.5s 0.9s, transform 0.5s 0.9s, border-color 0.3s, background 0.3s;
+  }
+  .modal-success.show .success-close { opacity: 1; transform: translateY(0); }
+  .success-close:hover {
+    border-color: var(--gold);
+    background: rgba(201,168,76,0.08);
+  }
+
+  footer {
+    background: #040f0a;
+    border-top: 1px solid rgba(201,168,76,0.12);
+    padding: 80px 80px 40px;
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 60px;
+  }
+  .footer-brand-name {
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 0.15em;
+    margin-bottom: 12px;
+  }
+  .footer-brand-name span { font-size: 9px; font-weight: 400; display: block; letter-spacing: 0.35em; color: rgba(201,168,76,0.5); }
+  .footer-desc {
+    font-family: var(--font-elegant);
+    font-style: italic;
+    font-size: 14px;
+    color: rgba(245,245,240,0.45);
+    line-height: 1.8;
+    margin-bottom: 28px;
+    max-width: 280px;
+  }
+  .footer-socials { display: flex; gap: 16px; }
+  .footer-social {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(201,168,76,0.25);
+    display: flex; align-items: center; justify-content: center;
+    cursor: none;
+    transition: border-color 0.3s, background 0.3s;
+    text-decoration: none;
+  }
+  .footer-social:hover { border-color: var(--gold); background: rgba(201,168,76,0.1); }
+  .footer-social svg { width: 16px; height: 16px; fill: rgba(201,168,76,0.7); transition: fill 0.3s; }
+  .footer-social:hover svg { fill: var(--gold); }
+  .footer-col h4 {
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 10px; }
+  .footer-col ul li a {
+    font-size: 13px;
+    color: rgba(245,245,240,0.45);
+    text-decoration: none;
+    transition: color 0.3s;
+    font-family: var(--font-body);
+    letter-spacing: 0.03em;
+  }
+  .footer-col ul li a:hover { color: rgba(245,245,240,0.8); }
+  .footer-bottom {
+    border-top: 1px solid rgba(201,168,76,0.08);
+    padding-top: 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .footer-copy {
+    font-size: 11px;
+    color: rgba(245,245,240,0.3);
+    font-family: var(--font-body);
+    letter-spacing: 0.05em;
+  }
+  .footer-yumee {
+    font-family: var(--font-elegant);
+    font-size: 11px;
+    font-style: italic;
+    color: rgba(201,168,76,0.4);
+    letter-spacing: 0.1em;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s, transform 0.8s;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-left {
+    opacity: 0;
+    transform: translateX(-40px);
+    transition: opacity 0.8s, transform 0.8s;
+  }
+  .reveal-left.visible { opacity: 1; transform: translateX(0); }
+  .reveal-right {
+    opacity: 0;
+    transform: translateX(40px);
+    transition: opacity 0.8s, transform 0.8s;
+  }
+  .reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+  @media (max-width: 900px) {
+    nav { padding: 0 24px; }
+    .nav-links { gap: 24px; }
+    .models-grid { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    .stats-strip { gap: 40px; }
+    .heritage-item { flex: 0 0 240px; }
+    .carousel-arrow.prev { left: -8px; }
+    .carousel-arrow.next { right: -8px; }
+    footer { padding: 60px 24px 32px; }
+    #gratitude { padding: 120px 24px 140px; }
+    .modal-inner { padding: 36px 24px 32px; }
+    .modal-heading { font-size: 22px; }
+  }
+
+  @media (max-width: 680px) {
+    .nav-links { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<div class="watermark">Crafted by Yumee</div>
+
+<div class="modal-overlay" id="bookingModal">
+  <div class="modal-container">
+    <div class="modal-top-bar"></div>
+    <button class="modal-close" id="modalClose" aria-label="Close">
+      <svg viewBox="0 0 24 24"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg>
+    </button>
+    <div class="modal-inner" id="modalForm">
+      <div class="modal-header">
+        <p class="modal-label">Exclusive Invitation</p>
+        <h3 class="modal-heading">Book a Test Drive</h3>
+        <p class="modal-desc">Experience the extraordinary. Complete the form below and our concierge team will arrange your private viewing.</p>
+      </div>
+      <form class="modal-form" id="testDriveForm" onsubmit="return false;">
+        <div class="form-group">
+          <label for="fullName">Full Name</label>
+          <input class="form-input" type="text" id="fullName" placeholder="e.g. James Bond" required autocomplete="name">
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input class="form-input" type="email" id="email" placeholder="e.g. james@example.com" required autocomplete="email">
+        </div>
+        <div class="form-group">
+          <label for="address">Residential Address</label>
+          <input class="form-input" type="text" id="address" placeholder="e.g. 25 Buckingham Gate, London" required autocomplete="street-address">
+        </div>
+        <div class="form-group">
+          <label for="country">Country</label>
+          <div class="form-select-wrap">
+            <select class="form-select" id="country" required>
+              <option value="" disabled selected>Select your country</option>
+              <option value="AU">Australia</option>
+              <option value="BE">Belgium</option>
+              <option value="BR">Brazil</option>
+              <option value="CA">Canada</option>
+              <option value="CN">China</option>
+              <option value="FR">France</option>
+              <option value="DE">Germany</option>
+              <option value="HK">Hong Kong</option>
+              <option value="IN">India</option>
+              <option value="ID">Indonesia</option>
+              <option value="IT">Italy</option>
+              <option value="JP">Japan</option>
+              <option value="MY">Malaysia</option>
+              <option value="MX">Mexico</option>
+              <option value="NL">Netherlands</option>
+              <option value="NZ">New Zealand</option>
+              <option value="QA">Qatar</option>
+              <option value="SA">Saudi Arabia</option>
+              <option value="SG">Singapore</option>
+              <option value="KR">South Korea</option>
+              <option value="ES">Spain</option>
+              <option value="CH">Switzerland</option>
+              <option value="TW">Taiwan</option>
+              <option value="TH">Thailand</option>
+              <option value="AE">United Arab Emirates</option>
+              <option value="GB">United Kingdom</option>
+              <option value="US">United States</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-submit-wrap">
+          <button type="submit" class="modal-submit" id="submitBtn"><span>Request Test Drive</span></button>
+        </div>
+      </form>
+      <p class="modal-footer-text">Your information is treated with the utmost discretion.</p>
+    </div>
+    <div class="modal-success" id="modalSuccess">
+      <div class="success-check">
+        <svg viewBox="0 0 24 24"><polyline points="6 12 10 16 18 8"></polyline></svg>
+      </div>
+      <h3 class="success-title">Request Received</h3>
+      <p class="success-desc">Thank you. A member of our concierge team will be in touch within 24 hours to confirm your appointment.</p>
+      <button class="success-close" id="successClose">Close</button>
+    </div>
+  </div>
+</div>
+
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    ASTON MARTIN
+    <span>Est. 1913 · Gaydon, England</span>
+    <span>Website design by Yumee</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#models">Models</a></li>
+    <li><a href="#heritage">Heritage</a></li>
+    <li><a href="#configurator">Configurator</a></li>
+    <li><a href="#press">Press</a></li>
+    <li><a href="#gratitude">The Road Ahead</a></li>
+  </ul>
+  <a href="#configurator" class="nav-cta">Configure</a>
+</nav>
+
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-img"></div>
+  <div class="hero-overlay"></div>
+  <canvas id="particles"></canvas>
+  <div class="hero-content">
+    <p class="hero-eyebrow">The Art of Performance</p>
+    <h1 class="hero-title">
+      Relentless.<br>
+      <span>Magnificent.</span>
+    </h1>
+    <p class="hero-sub">Born from obsession. Engineered for eternity.</p>
+    <div class="hero-btns">
+      <a href="#models" class="btn-outline">Explore Models</a>
+      <a href="#" class="btn-primary" id="bookBtn"><span>Book a Test Drive</span></a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<div class="stats-strip">
+  <div class="stat-item reveal">
+    <span class="stat-num">111</span>
+    <span class="stat-label">Years of Excellence</span>
+  </div>
+  <div class="stat-item reveal" style="transition-delay:0.1s">
+    <span class="stat-num">7</span>
+    <span class="stat-label">Current Models</span>
+  </div>
+  <div class="stat-item reveal" style="transition-delay:0.2s">
+    <span class="stat-num">1,000+</span>
+    <span class="stat-label">Peak Horsepower</span>
+  </div>
+  <div class="stat-item reveal" style="transition-delay:0.3s">
+    <span class="stat-num">70+</span>
+    <span class="stat-label">Countries Worldwide</span>
+  </div>
+</div>
+
+<section id="models">
+  <div class="models-header">
+    <p class="section-label reveal">Our Vehicles</p>
+    <h2 class="section-title reveal" style="transition-delay:0.1s">The Collection</h2>
+    <div class="gold-line reveal" style="transition-delay:0.2s"></div>
+  </div>
+  <div class="models-grid">
+    <div class="car-card reveal-left">
+      <div class="car-card-inner">
+        <img class="car-img" id="db12-img" src="https://s.yimg.com/ny/api/res/1.2/OuWHdThkMxmcJsvwmU3Syg--/YXBwaWQ9aGlnaGxhbmRlcjt3PTEyNDI7aD04Mjc-/https://media.zenfs.com/en/autocar_articles_778/9ae0f5d9bf73e12fb1942652004d320c" alt="Aston Martin DB12">
+        <div class="car-color-overlay" id="db12-overlay"></div>
+        <div class="car-info">
+          <h3 class="car-model-name">DB12</h3>
+          <p class="car-tagline">The definitive grand tourer, reimagined.</p>
+          <div class="car-specs">
+            <div class="spec"><span class="spec-val">671</span><span class="spec-lbl">Horsepower</span></div>
+            <div class="spec"><span class="spec-val">3.6s</span><span class="spec-lbl">0–100 km/h</span></div>
+            <div class="spec"><span class="spec-val">325</span><span class="spec-lbl">Top km/h</span></div>
+          </div>
+          <div class="car-swatches">
+            <div class="swatch active" style="background:#1a4a2e" data-color="rgba(26,74,46,0.7)" data-target="db12" title="Iridescent Emerald"></div>
+            <div class="swatch" style="background:#f0ede6" data-color="rgba(240,237,230,0.5)" data-target="db12" title="Lunar White"></div>
+            <div class="swatch" style="background:#1a1a1a" data-color="rgba(10,10,10,0.7)" data-target="db12" title="Jet Black"></div>
+            <div class="swatch" style="background:#8b1a1a" data-color="rgba(139,26,26,0.7)" data-target="db12" title="Volcanic Red"></div>
+            <div class="swatch" style="background:#8a8a7a" data-color="rgba(138,138,122,0.6)" data-target="db12" title="Satin Silver"></div>
+          </div>
+          <a href="#" class="car-discover">Discover More <span class="car-discover-arrow"></span></a>
+        </div>
+      </div>
+    </div>
+    <div class="car-card reveal-right" style="transition-delay:0.1s">
+      <div class="car-card-inner">
+        <img class="car-img" id="vantage-img" src="https://parkers-images.bauersecure.com/wp-images/330542/cut-out/25-aston-martin-vantage-2025-front-driving.jpg" alt="Aston Martin Vantage">
+        <div class="car-color-overlay" id="vantage-overlay"></div>
+        <div class="car-info">
+          <h3 class="car-model-name">Vantage</h3>
+          <p class="car-tagline">Pure performance, viscerally delivered.</p>
+          <div class="car-specs">
+            <div class="spec"><span class="spec-val">665</span><span class="spec-lbl">Horsepower</span></div>
+            <div class="spec"><span class="spec-val">3.5s</span><span class="spec-lbl">0–100 km/h</span></div>
+            <div class="spec"><span class="spec-val">325</span><span class="spec-lbl">Top km/h</span></div>
+          </div>
+          <div class="car-swatches">
+            <div class="swatch active" style="background:#1a3d28" data-color="rgba(26,61,40,0.7)" data-target="vantage" title="Racing Green"></div>
+            <div class="swatch" style="background:#111" data-color="rgba(5,5,5,0.75)" data-target="vantage" title="Onyx Black"></div>
+            <div class="swatch" style="background:#c0c0c0" data-color="rgba(192,192,192,0.5)" data-target="vantage" title="Skyfall Silver"></div>
+            <div class="swatch" style="background:#6e6e6e" data-color="rgba(110,110,110,0.6)" data-target="vantage" title="Tungsten Silver"></div>
+            <div class="swatch" style="background:#d4708a" data-color="rgba(212,112,138,0.65)" data-target="vantage" title="Podium Pink"></div>
+          </div>
+          <a href="#" class="car-discover">Discover More <span class="car-discover-arrow"></span></a>
+        </div>
+      </div>
+    </div>
+    <div class="car-card reveal-left" style="transition-delay:0.15s">
+      <div class="car-card-inner">
+        <img class="car-img" id="dbx-img" src="https://www.topgear.com/sites/default/files/2024/06/AstonMartinK30DBX%C2%A9PhotoMaxEarey--2.jpg" alt="Aston Martin DBX707">
+        <div class="car-color-overlay" id="dbx-overlay"></div>
+        <div class="car-info">
+          <h3 class="car-model-name">DBX 707</h3>
+          <p class="car-tagline">The world's most powerful luxury SUV.</p>
+          <div class="car-specs">
+            <div class="spec"><span class="spec-val">707</span><span class="spec-lbl">Horsepower</span></div>
+            <div class="spec"><span class="spec-val">3.3s</span><span class="spec-lbl">0–100 km/h</span></div>
+            <div class="spec"><span class="spec-val">310</span><span class="spec-lbl">Top km/h</span></div>
+          </div>
+          <div class="car-swatches">
+            <div class="swatch active" style="background:#c4a97a" data-color="rgba(196,169,122,0.65)" data-target="dbx" title="Cognac Tan"></div>
+            <div class="swatch" style="background:#2a6b42" data-color="rgba(42,107,66,0.65)" data-target="dbx" title="Verdant Green"></div>
+            <div class="swatch" style="background:#e8e8e8" data-color="rgba(232,232,232,0.4)" data-target="dbx" title="Ceramic White"></div>
+            <div class="swatch" style="background:#0d0d0d" data-color="rgba(5,5,5,0.75)" data-target="dbx" title="Obsidian Black"></div>
+            <div class="swatch" style="background:#1e2a5e" data-color="rgba(30,42,94,0.65)" data-target="dbx" title="Midnight Blue"></div>
+          </div>
+          <a href="#" class="car-discover">Discover More <span class="car-discover-arrow"></span></a>
+        </div>
+      </div>
+    </div>
+    <div class="car-card reveal-right" style="transition-delay:0.2s">
+      <div class="car-card-inner">
+        <img class="car-img" id="valkyrie-img" src="https://images.cdn.autocar.co.uk/sites/autocar.co.uk/files/aston-martin-valkyrie-2023-36_0.jpg" alt="Aston Martin Valkyrie">
+        <div class="car-color-overlay" id="valkyrie-overlay"></div>
+        <div class="car-info">
+          <h3 class="car-model-name">Valkyrie</h3>
+          <p class="car-tagline">The closest a road car gets to a Formula 1 machine.</p>
+          <div class="car-specs">
+            <div class="spec"><span class="spec-val">1,000+</span><span class="spec-lbl">Horsepower</span></div>
+            <div class="spec"><span class="spec-val">2.5s</span><span class="spec-lbl">0–100 km/h</span></div>
+            <div class="spec"><span class="spec-val">400</span><span class="spec-lbl">Top km/h</span></div>
+          </div>
+          <div class="car-swatches">
+            <div class="swatch active" style="background:#1a3d28" data-color="rgba(26,61,40,0.7)" data-target="valkyrie" title="Stirling Green"></div>
+            <div class="swatch" style="background:#7a8080" data-color="rgba(122,128,128,0.6)" data-target="valkyrie" title="Xenon Grey"></div>
+            <div class="swatch" style="background:#0a0a0a" data-color="rgba(5,5,5,0.8)" data-target="valkyrie" title="Ultramarine Black"></div>
+            <div class="swatch" style="background:#8b1a1a" data-color="rgba(139,26,26,0.7)" data-target="valkyrie" title="Atom Red"></div>
+            <div class="swatch" style="background:#2a2a2a" data-color="rgba(30,30,30,0.6)" data-target="valkyrie" title="Carbon Fibre Special"></div>
+          </div>
+          <a href="#" class="car-discover">Discover More <span class="car-discover-arrow"></span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="heritage">
+  <div class="heritage-header">
+    <p class="section-label reveal">Since 1913</p>
+    <h2 class="section-title reveal" style="transition-delay:0.1s">Heritage Timeline</h2>
+    <div class="gold-line reveal" style="transition-delay:0.2s"></div>
+    <p class="reveal" style="font-family:var(--font-elegant);font-style:italic;color:rgba(245,245,240,0.5);font-size:15px;margin-top:16px;transition-delay:0.3s">Drag to explore a century of motorsport legend</p>
+  </div>
+  <div class="heritage-track">
+    <div class="heritage-timeline" id="heritageTimeline">
+      <div class="heritage-line"></div>
+      <div class="heritage-item">
+        <img class="heritage-car-img" src="https://images.hgmsites.net/hug/1915-aston-martin-coal-scuttle_100389581_h.jpg" alt="1913 Aston Martin">
+        <span class="heritage-year">1913</span>
+        <div class="heritage-event">The Birth</div>
+        <div class="heritage-desc">Lionel Martin & Robert Bamford found the marque. A legend begins its first breath.</div>
+      </div>
+      <div class="heritage-item">
+        <img class="heritage-car-img" src="https://cdn.rmsothebys.com/7/9/f/b/b/f/79fbbf1d26ecca7a269d182ddf295a32724cd372.webp" alt="1959 DB4">
+        <span class="heritage-year">1959</span>
+        <div class="heritage-event">DB4 Unveiled</div>
+        <div class="heritage-desc">The DB4 introduced the world to a new language of automotive elegance and speed.</div>
+      </div>
+      <div class="heritage-item">
+        <img class="heritage-car-img" src="https://www.blackxperience.com/assets/content/blackauto/autonews/sean-connery-s-aston-martin-db5-4.jpg" alt="1964 DB5">
+        <span class="heritage-year">1964</span>
+        <div class="heritage-event">The DB5 Icon</div>
+        <div class="heritage-desc">The DB5 became the most famous car in the world — the definitive gentleman's Grand Tourer.</div>
+      </div>
+      <div class="heritage-item">
+        <img class="heritage-car-img" src="https://www.astonmartin.com/-/media/aston-martin/images/heritage/past-models/jpg-medium-db7-12.jpg?mw=1920&rev=7a5fd51275c54fc097263bce613885f1&hash=197FF950C3F7C2ACC6103DA598F69009" alt="1994 DB7">
+        <span class="heritage-year">1994</span>
+        <div class="heritage-event">DB7 Renaissance</div>
+        <div class="heritage-desc">The DB7 revived the brand's luxury appeal, drawing a new generation to the iconic marque.</div>
+      </div>
+      <div class="heritage-item">
+        <img class="heritage-car-img" src="https://media.autoexpress.co.uk/image/private/s--X-WVjvBW--/f_auto,t_content-image-full-desktop@1/v1742407229/evo/2025/03%20March/DSC_8512_48584_gz1x0b.jpg" alt="2003 DB9">
+        <span class="heritage-year">2003</span>
+        <div class="heritage-event">DB9 Era</div>
+        <div class="heritage-desc">Built at the new Gaydon factory, the DB9 marked a new era of performance and craftsmanship.</div>
+      </div>
+      <div class="heritage-item">
+        <img class="heritage-car-img" src="https://www.motoringresearch.com/wp-content/uploads/2017/11/2018_Aston-Martin-Vantage_Lime-Essence_01.jpg" alt="2018 Vantage">
+        <span class="heritage-year">2018</span>
+        <div class="heritage-event">Vantage Concept</div>
+        <div class="heritage-desc">The 2018 Aston Martin Vantage is a sleek luxury sports car with a 4.0L twin-turbo V8, delivering powerful performance, sharp handling, and a bold, modern design.</div>
+      </div>
+      <div class="heritage-item">
+        <img class="heritage-car-img" src="https://www.chilternaston.co.uk/wp-content/uploads/2024/06/Aston-Martin-2024-DB12-Coupe-Chiltern-Aston-1-1.jpg" alt="2024 DB12">
+        <span class="heritage-year">2024</span>
+        <div class="heritage-event">DB12 Launches</div>
+        <div class="heritage-desc">The DB12 — world's first Super Tourer — redefines the pinnacle of the grand tourer genre.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="configurator">
+  <div class="config-bg"></div>
+  <div class="config-content">
+    <p class="section-label reveal" style="color:var(--gold-pale)">Personalise Your Aston Martin</p>
+    <h2 class="config-title reveal" style="transition-delay:0.15s">Build Your<br>Dream.</h2>
+    <p class="config-subtitle reveal" style="transition-delay:0.25s">Every Aston Martin is a unique expression of its owner. Begin your journey to bespoke perfection.</p>
+    <a href="#" class="btn-primary reveal" style="display:inline-flex;transition-delay:0.35s"><span>Start Configuring</span></a>
+  </div>
+</section>
+
+<section id="press">
+  <p class="section-label reveal">World Press</p>
+  <h2 class="section-title reveal" style="transition-delay:0.1s">The Verdict</h2>
+  <div class="gold-line reveal" style="transition-delay:0.2s"></div>
+  <div class="testimonial-wrapper" id="carousel">
+    <button class="carousel-arrow prev" onclick="prevSlide()" aria-label="Previous testimonial">
+      <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
+    </button>
+    <div class="testimonial-carousel">
+      <div class="testimonial-item active">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-quote">"A transcendental experience — the DB12 redefines what a grand tourer can be. It is, quite simply, the finest car Aston Martin has ever built."</p>
+        <span class="testimonial-source">— Automotive Excellence Review —</span>
+      </div>
+      <div class="testimonial-item">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-quote">"The Vantage attacks corners with a ferocity that borders on supernatural. Aston Martin has created a true driver's car without compromise."</p>
+        <span class="testimonial-source">— Motor Sport Chronicle —</span>
+      </div>
+      <div class="testimonial-item">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-quote">"The DBX707 shouldn't exist — an SUV this fast, this beautiful, this composed. Yet here it is, effortlessly rewriting every rule."</p>
+        <span class="testimonial-source">— Grand Touring Quarterly —</span>
+      </div>
+      <div class="testimonial-item">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-quote">"The Valkyrie is a road-legal Formula One car in every meaningful sense. Aston Martin has achieved the impossible, magnificently."</p>
+        <span class="testimonial-source">— Hypercar World —</span>
+      </div>
+    </div>
+    <button class="carousel-arrow next" onclick="nextSlide()" aria-label="Next testimonial">
+      <svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"></polyline></svg>
+    </button>
+  </div>
+  <div class="testimonial-dots" id="dots">
+    <div class="testimonial-dot active" onclick="goToSlide(0)"></div>
+    <div class="testimonial-dot" onclick="goToSlide(1)"></div>
+    <div class="testimonial-dot" onclick="goToSlide(2)"></div>
+    <div class="testimonial-dot" onclick="goToSlide(3)"></div>
+  </div>
+</section>
+
+<section id="gratitude">
+  <div class="gratitude-glow" id="gGlow"></div>
+  <div id="gParticles"></div>
+  <div class="gratitude-ornament" id="gOrnament">
+    <div class="orn-line"></div>
+    <div class="orn-diamond"></div>
+    <div class="orn-line"></div>
+  </div>
+  <p class="gratitude-label" id="gLabel">A Personal Note</p>
+  <h2 class="gratitude-title" id="gTitle">The Road <span>Ahead</span></h2>
+  <p class="gratitude-subtitle" id="gSubtitle">Not every journey begins with a destination in mind.</p>
+  <div class="gratitude-message">
+    <p class="gratitude-line" id="gLine1">Thank you for staying. For trusting the process, for bearing with the silence between updates, and for believing that something worth having is something <em>worth waiting for</em>.</p>
+    <p class="gratitude-line" id="gLine2">What you see today is not the finished product — it is the <em>first breath</em> of something I have poured an extraordinary amount of care into. Every pixel, every transition, every shade of green and gold has been placed with intention.</p>
+    <p class="gratitude-line" id="gLine3">This website will continue to evolve. New pages, deeper interactions, and finer details are already taking shape behind the scenes. Consider this an invitation to witness the build in real time — <em>raw, imperfect, and alive</em>.</p>
+    <p class="gratitude-line" id="gLine4">Your patience is the fuel. This is just the beginning.</p>
+  </div>
+  <div class="gratitude-divider" id="gDivider"></div>
+  <div class="gratitude-sig" id="gSig">
+    <div class="gratitude-sig-name">YUMEE</div>
+    <div class="gratitude-sig-role">Designer & Developer</div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand-name">
+        ASTON MARTIN
+        <span>Lagonda Limited</span>
+      </div>
+      <p class="footer-desc">Crafted by hand in the heart of England, each Aston Martin represents the pinnacle of automotive artistry.</p>
+      <div class="footer-socials">
+        <a href="https://www.instagram.com/astonmartin/" target="_blank" rel="noopener noreferrer" class="footer-social" aria-label="Instagram">
+          <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        </a>
+        <a href="https://x.com/astonmartin" target="_blank" rel="noopener noreferrer" class="footer-social" aria-label="X / Twitter">
+          <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+        <a href="https://www.youtube.com/@AstonMartin" target="_blank" rel="noopener noreferrer" class="footer-social" aria-label="YouTube">
+          <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Models</h4>
+      <ul>
+        <li><a href="#">DB12</a></li>
+        <li><a href="#">Vantage</a></li>
+        <li><a href="#">DBX 707</a></li>
+        <li><a href="#">Valkyrie</a></li>
+        <li><a href="#">DBS</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Heritage</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Press</a></li>
+        <li><a href="#">Investors</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Cookie Policy</a></li>
+        <li><a href="#">Terms of Use</a></li>
+        <li><a href="#">Accessibility</a></li>
+        <li><a href="#">Contact Us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2026 Aston Martin Lagonda Limited. All rights reserved.</span>
+    <span class="footer-yumee">Crafted with passion by Yumee</span>
+  </div>
+</footer>
+
+<script>
+const cursor = document.getElementById('cursor');
+const cursorRing = document.getElementById('cursorRing');
+let mx = -100, my = -100, rx = -100, ry = -100;
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+function animCursor() {
+  cursor.style.left = mx + 'px';
+  cursor.style.top = my + 'px';
+  rx += (mx - rx) * 0.15;
+  ry += (my - ry) * 0.15;
+  cursorRing.style.left = rx + 'px';
+  cursorRing.style.top = ry + 'px';
+  requestAnimationFrame(animCursor);
+}
+animCursor();
+document.querySelectorAll('a, button, .swatch, .testimonial-dot').forEach(el => {
+  el.addEventListener('mouseenter', () => document.body.classList.add('hovering'));
+  el.addEventListener('mouseleave', () => document.body.classList.remove('hovering'));
+});
+
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+const canvas = document.getElementById('particles');
+const ctx = canvas.getContext('2d');
+let W, H, pts = [];
+function resize() {
+  W = canvas.width = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener('resize', resize);
+for (let i = 0; i < 80; i++) {
+  pts.push({
+    x: Math.random() * window.innerWidth,
+    y: Math.random() * window.innerHeight,
+    vx: (Math.random() - 0.5) * 0.4,
+    vy: (Math.random() - 0.5) * 0.4,
+    r: Math.random() * 1.5 + 0.5
+  });
+}
+function drawParticles() {
+  ctx.clearRect(0, 0, W, H);
+  pts.forEach(p => {
+    p.x += p.vx; p.y += p.vy;
+    if (p.x < 0 || p.x > W) p.vx *= -1;
+    if (p.y < 0 || p.y > H) p.vy *= -1;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(201,168,76,0.35)';
+    ctx.fill();
+  });
+  for (let i = 0; i < pts.length; i++) {
+    for (let j = i + 1; j < pts.length; j++) {
+      const dx = pts[i].x - pts[j].x, dy = pts[i].y - pts[j].y;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      if (dist < 130) {
+        ctx.beginPath();
+        ctx.moveTo(pts[i].x, pts[i].y);
+        ctx.lineTo(pts[j].x, pts[j].y);
+        ctx.strokeStyle = `rgba(201,168,76,${0.12 * (1 - dist / 130)})`;
+        ctx.lineWidth = 0.5;
+        ctx.stroke();
+      }
+    }
+  }
+  requestAnimationFrame(drawParticles);
+}
+drawParticles();
+
+const reveals = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .heritage-item');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); }
+  });
+}, { threshold: 0.15 });
+reveals.forEach(el => observer.observe(el));
+
+document.querySelectorAll('.swatch').forEach(swatch => {
+  swatch.addEventListener('click', function () {
+    const target = this.dataset.target;
+    const color = this.dataset.color;
+    const overlay = document.getElementById(target + '-overlay');
+    if (overlay) {
+      overlay.style.background = color;
+      overlay.style.opacity = color ? '1' : '0';
+    }
+    document.querySelectorAll(`.swatch[data-target="${target}"]`).forEach(s => s.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+
+let current = 0;
+const items = document.querySelectorAll('.testimonial-item');
+const dots = document.querySelectorAll('.testimonial-dot');
+const total = items.length;
+function goToSlide(n) {
+  items[current].classList.remove('active');
+  dots[current].classList.remove('active');
+  current = ((n % total) + total) % total;
+  items[current].classList.add('active');
+  dots[current].classList.add('active');
+}
+function nextSlide() { goToSlide(current + 1); }
+function prevSlide() { goToSlide(current - 1); }
+let autoplay = setInterval(() => nextSlide(), 5000);
+const carouselEl = document.getElementById('carousel');
+carouselEl.addEventListener('mouseenter', () => clearInterval(autoplay));
+carouselEl.addEventListener('mouseleave', () => {
+  autoplay = setInterval(() => nextSlide(), 5000);
+});
+
+const timeline = document.getElementById('heritageTimeline');
+let isDown = false, startX, scrollLeft;
+timeline.addEventListener('mousedown', e => {
+  isDown = true; timeline.classList.add('grabbing');
+  startX = e.pageX - timeline.offsetLeft;
+  scrollLeft = timeline.scrollLeft;
+});
+timeline.addEventListener('mouseleave', () => { isDown = false; timeline.classList.remove('grabbing'); });
+timeline.addEventListener('mouseup', () => { isDown = false; timeline.classList.remove('grabbing'); });
+timeline.addEventListener('mousemove', e => {
+  if (!isDown) return;
+  e.preventDefault();
+  const x = e.pageX - timeline.offsetLeft;
+  timeline.scrollLeft = scrollLeft - (x - startX) * 1.5;
+});
+timeline.addEventListener('touchstart', e => {
+  isDown = true;
+  startX = e.touches[0].pageX - timeline.offsetLeft;
+  scrollLeft = timeline.scrollLeft;
+}, { passive: true });
+timeline.addEventListener('touchend', () => { isDown = false; });
+timeline.addEventListener('touchmove', e => {
+  if (!isDown) return;
+  const x = e.touches[0].pageX - timeline.offsetLeft;
+  timeline.scrollLeft = scrollLeft - (x - startX) * 1.5;
+}, { passive: true });
+
+const modal = document.getElementById('bookingModal');
+const bookBtn = document.getElementById('bookBtn');
+const modalClose = document.getElementById('modalClose');
+const successClose = document.getElementById('successClose');
+const testDriveForm = document.getElementById('testDriveForm');
+const modalForm = document.getElementById('modalForm');
+const modalSuccess = document.getElementById('modalSuccess');
+
+function openModal() {
+  modal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  modal.classList.remove('open');
+  document.body.style.overflow = '';
+  setTimeout(() => {
+    modalForm.style.display = '';
+    modalSuccess.classList.remove('show');
+    testDriveForm.reset();
+  }, 500);
+}
+
+bookBtn.addEventListener('click', e => {
+  e.preventDefault();
+  openModal();
+});
+
+modalClose.addEventListener('click', closeModal);
+successClose.addEventListener('click', closeModal);
+
+modal.addEventListener('click', e => {
+  if (e.target === modal) closeModal();
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+});
+
+testDriveForm.addEventListener('submit', e => {
+  e.preventDefault();
+  const name = document.getElementById('fullName').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const address = document.getElementById('address').value.trim();
+  const country = document.getElementById('country').value;
+
+  if (!name || !email || !address || !country) return;
+
+  modalForm.style.display = 'none';
+  modalSuccess.classList.add('show');
+});
+
+(function() {
+  const section = document.getElementById('gratitude');
+  const glow = document.getElementById('gGlow');
+  const ornament = document.getElementById('gOrnament');
+  const label = document.getElementById('gLabel');
+  const title = document.getElementById('gTitle');
+  const subtitle = document.getElementById('gSubtitle');
+  const lines = [
+    document.getElementById('gLine1'),
+    document.getElementById('gLine2'),
+    document.getElementById('gLine3'),
+    document.getElementById('gLine4')
+  ];
+  const divider = document.getElementById('gDivider');
+  const sig = document.getElementById('gSig');
+  const particleContainer = document.getElementById('gParticles');
+
+  for (let i = 0; i < 18; i++) {
+    const p = document.createElement('div');
+    p.className = 'gratitude-particle';
+    p.style.left = (10 + Math.random() * 80) + '%';
+    p.style.top = (30 + Math.random() * 60) + '%';
+    p.style.animationDelay = (Math.random() * 6) + 's';
+    p.style.animationDuration = (4 + Math.random() * 4) + 's';
+    p.style.width = (2 + Math.random() * 2) + 'px';
+    p.style.height = p.style.width;
+    particleContainer.appendChild(p);
+  }
+
+  let fired = false;
+  function trigger() {
+    if (fired) return;
+    fired = true;
+    setTimeout(() => glow.classList.add('visible'), 100);
+    setTimeout(() => ornament.classList.add('visible'), 200);
+    setTimeout(() => label.classList.add('visible'), 400);
+    setTimeout(() => title.classList.add('visible'), 650);
+    setTimeout(() => subtitle.classList.add('visible'), 1000);
+    lines.forEach((line, i) => {
+      setTimeout(() => line.classList.add('visible'), 1300 + i * 350);
+    });
+    setTimeout(() => divider.classList.add('visible'), 1300 + lines.length * 350 + 200);
+    setTimeout(() => sig.classList.add('visible'), 1300 + lines.length * 350 + 500);
+    setTimeout(() => {
+      particleContainer.querySelectorAll('.gratitude-particle').forEach(p => {
+        p.classList.add('float');
+      });
+    }, 800);
+  }
+
+  const gObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) trigger(); });
+  }, { threshold: 0.25 });
+  gObserver.observe(section);
+})();
+</script>
+</body>
+</html>
